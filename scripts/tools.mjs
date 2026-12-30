@@ -1,6 +1,5 @@
 // Shared helpers: find Chrome and ffmpeg on Windows, Mac or Linux, run programs, read project files.
 import { spawn, spawnSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,14 +7,11 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FPS = 30;
-const require = createRequire(import.meta.url);
 
 const works = (cmd, args) => { try { return spawnSync(cmd, args, { stdio: 'ignore', timeout: 20000 }).status === 0; } catch { return false; } };
 
 export function findFfmpeg() {
-  const list = [process.env.FFMPEG_PATH, 'ffmpeg'];
-  try { list.push(require('ffmpeg-static')); } catch { /* only there if setup had to add it */ }
-  return list.find(p => p && works(p, ['-version'])) || null;
+  return [process.env.FFMPEG_PATH, 'ffmpeg'].find(p => p && works(p, ['-version'])) || null;
 }
 
 export function findChrome() {

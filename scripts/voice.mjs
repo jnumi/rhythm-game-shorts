@@ -46,7 +46,8 @@ export async function voice(file) {
     for (const n of missing) { const hit = ['wav', 'm4a', 'mp3', 'aac', 'ogg'].map(e => path.join(from, `${slug(n.text)}.${e}`)).find(f => fs.existsSync(f)); if (hit) tidy(hit, n.file); else console.log(`still needed: ${slug(n.text)}.wav  ->  "${n.text}"`); }
   } else if (engine === 'chatterbox') {
     if (missing.length) {
-      const py = v.python || process.env.CHATTERBOX_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), job = path.join(raw, 'job.json');
+      // The program to run never comes from a project file, so a stranger's file cannot start something else.
+      const py = process.env.CHATTERBOX_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), job = path.join(raw, 'job.json');
       writeJson(job, { lines: missing.map(n => ({ text: n.text, out: path.join(raw, path.basename(n.file)) })), like: v.like ? path.resolve(p.dir, v.like) : null, energy: v.energy ?? 1.1, model: v.model || process.env.CHATTERBOX_MODEL || null });
       const r = run(py, [path.join(ROOT, 'voice/chatterbox_lines.py'), job], { stdio: 'inherit' }); if (r.status !== 0) { console.error('Chatterbox did not run. See guides/voice.md, or use "engine": "computer".'); process.exit(1); }
       for (const n of missing) tidy(path.join(raw, path.basename(n.file)), n.file);

@@ -1,5 +1,5 @@
-// Checks what this computer has and installs only the items on the list in guides/safety.md.
-//   node scripts/setup.mjs          check, then install what is missing
+// Checks what this computer has and installs the four drawing add-ons listed in guides/safety.md.
+//   node scripts/setup.mjs          check, then add the drawing add-ons if they are missing
 //   node scripts/setup.mjs --check  only check, change nothing
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -20,13 +20,10 @@ if (!hasAddons() && !checkOnly) {
 }
 add('Drawing add-ons', hasAddons(), hasAddons() ? 'in node_modules' : 'run: node scripts/setup.mjs');
 
-let ff = findFfmpeg();
-if (!ff && !checkOnly) {
-  console.log('Installing ffmpeg for this skill only (npm package ffmpeg-static)...');
-  npm(['install', '--no-save', '--no-audit', '--no-fund', 'ffmpeg-static@5']);
-  ff = findFfmpeg();
-}
-add('ffmpeg', !!ff, ff || 'Windows: winget install Gyan.FFmpeg   Mac: brew install ffmpeg   Linux: sudo apt install ffmpeg');
+// ffmpeg is a whole program, so the person installs it themselves. This script never downloads it.
+const ff = findFfmpeg();
+const ffHelp = { win32: 'winget install Gyan.FFmpeg', darwin: 'brew install ffmpeg' }[process.platform] || 'sudo apt install ffmpeg';
+add('ffmpeg', !!ff, ff || `install it with: ${ffHelp}   Then open a new window (restart Claude too) and run this again. Other ways: https://ffmpeg.org/download.html`);
 
 const chrome = findChrome();
 add('Chrome or Edge', !!chrome, chrome || 'get it from https://www.google.com/chrome, then run this again');

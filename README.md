@@ -32,6 +32,22 @@ Some accounts can't download the drawing add-ons in the cloud. If the test says 
 
 ## Use it on your own computer
 
+### Install these first
+
+**Node.js** (runs the skill): get the LTS version from https://nodejs.org. Check it with `node --version`. You want v20 or higher.
+
+**ffmpeg** (makes the final video):
+
+- Windows: open Command Prompt and run `winget install Gyan.FFmpeg`
+- Mac: if you have Homebrew, open Terminal and run `brew install ffmpeg`
+- Linux: run `sudo apt install ffmpeg`
+
+Close the window, open a new one, and check it with `ffmpeg -version`. If you see a version number, you're good. You can also get it by hand from the links at https://ffmpeg.org/download.html. Don't download it from random sites or ads.
+
+**Chrome** (draws the pictures): get it from https://www.google.com/chrome if you don't have Chrome or Edge. Windows already comes with Edge.
+
+### Then set it up
+
 1. Get a paid Claude plan and the Claude desktop app, and open Claude Code in it.
 2. Unzip into your skills folder so that `SKILL.md` sits directly inside:
    - Windows: `C:\Users\YOU\.claude\skills\rhythm-game-shorts\`
@@ -39,9 +55,9 @@ Some accounts can't download the drawing add-ons in the cloud. If the test says 
 3. Start a new session and say: **"Use the rhythm game skill. Check what's missing on my computer, set it up, then run the 5-second test."**
 4. Click allow for the items on the list in `guides/safety.md`.
 
-## What it installs
+## What Claude sets up for you
 
-Node.js, ffmpeg and Chrome if you don't have them, plus four small add-ons inside the skill's own folder. The full list with official links is in [`guides/safety.md`](guides/safety.md).
+Four small add-ons that go inside the skill's own folder. Nothing else gets downloaded unless you ask for the optional Chatterbox voice. The full list with official links is in [`guides/safety.md`](guides/safety.md).
 
 ## Good to know
 

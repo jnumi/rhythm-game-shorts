@@ -3,7 +3,7 @@
 | What you see | What to do |
 |---|---|
 | `Chrome was not found` | install Chrome, or set `CHROME_PATH` |
-| `ffmpeg was not found` | run `node scripts/setup.mjs` again, or set `FFMPEG_PATH` |
+| `ffmpeg was not found` | install it (Windows: `winget install Gyan.FFmpeg`, Mac: `brew install ffmpeg`, Linux: `sudo apt install ffmpeg`), open a new window and restart Claude, then run `node scripts/setup.mjs`. Still missing: set `FFMPEG_PATH` to its full path |
 | `Cannot find package 'esbuild'` | run `node scripts/setup.mjs` in this folder |
 | npm says permission denied | the folder is read-only. Copy the skill somewhere else and run it there |
 | Black or broken picture | set `SOFTWARE=1` and try again |

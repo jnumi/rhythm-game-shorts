@@ -23,7 +23,7 @@ python -m venv chatterbox-env
 # Mac/Linux: chatterbox-env/bin/pip install chatterbox-tts soundfile
 ```
 
-Then set `"engine": "chatterbox", "python": "path/to/chatterbox-env/bin/python"`. If installing fails, try Python 3.11, since voice tools often lag behind new versions.
+Then set `"engine": "chatterbox"` in the project file, and set the `CHATTERBOX_PYTHON` environment variable to the full path of the Python inside `chatterbox-env` (Windows: `chatterbox-env\Scripts\python.exe`, Mac or Linux: `chatterbox-env/bin/python`). The path is not read from project files, so a file from a stranger cannot start another program. If installing fails, try Python 3.11, since voice tools often lag behind new versions.
 
 - `energy`: 0.5 is calm, 1.1 is hyped, above 1.4 gets strange
 - `like`: a short clean clip of a voice to sound like. Only use your own voice, or one you have permission for

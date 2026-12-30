@@ -15,10 +15,10 @@ Copy this skill folder somewhere writable if it is read-only (the skills folder 
 
 ```
 node scripts/setup.mjs --check    # looks, changes nothing
-node scripts/setup.mjs            # installs what is missing
+node scripts/setup.mjs            # adds the four drawing add-ons
 ```
 
-It installs only what is listed in `guides/safety.md`. If something else seems needed, tell the user what it is and why, and ask first: people install this skill because that list is short and checkable.
+It downloads only the four npm add-ons listed in `guides/safety.md`. It never downloads ffmpeg: if that is missing, show the user the command it prints and let them decide. If something else seems needed, tell the user what it is and why, and ask first: people install this skill because that list is short and checkable.
 
 If Node itself is missing, or a line stays MISSING, read `guides/setup-pc.md` (own computer) or `guides/setup-cloud.md` (Claude chat).
 

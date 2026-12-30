@@ -10,13 +10,22 @@ Claude Code can run these for the person. They click allow, and type their compu
 
 Close and reopen the Claude app afterwards so it can find Node.
 
+## If ffmpeg is missing
+
+- **Windows:** `winget install Gyan.FFmpeg`
+- **Mac:** `brew install ffmpeg`
+- **Linux:** `sudo apt install ffmpeg`
+- By hand: the links at https://ffmpeg.org/download.html
+
+Close and reopen the window and the Claude app afterwards so they can find it. Don't swap in an npm package or another site.
+
 ## Then
 
 ```
 node scripts/setup.mjs
 ```
 
-It adds the four small npm add-ons, and ffmpeg if there is none. Chrome or Edge has to be installed the normal way: Windows already has Edge, Macs may need Chrome.
+It adds the four small npm add-ons. It does not download ffmpeg: if that is missing, it shows the person the command to install it. Chrome or Edge has to be installed the normal way: Windows already has Edge, Macs may need Chrome.
 
 If a program is somewhere unusual, point to it:
 
