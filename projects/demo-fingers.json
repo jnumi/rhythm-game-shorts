@@ -1,0 +1,9 @@
+{
+  "game": "fingers",
+  "subtitle": "demo",
+  "theme": "mint",
+  "length": "short",
+  "difficulty": "normal",
+  "song": { "file": "demo", "include": true },
+  "voice": { "engine": "none" }
+}

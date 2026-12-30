@@ -1,0 +1,9 @@
+{
+  "game": "eyebrows",
+  "subtitle": "demo",
+  "theme": "plain",
+  "length": "short",
+  "difficulty": "normal",
+  "song": { "file": "demo", "include": true },
+  "voice": { "engine": "none" }
+}

@@ -1,0 +1,9 @@
+{
+  "game": "hands",
+  "subtitle": "demo",
+  "theme": "sunset",
+  "length": "short",
+  "difficulty": "normal",
+  "song": { "file": "demo", "include": true },
+  "voice": { "engine": "none" }
+}

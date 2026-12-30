@@ -1,0 +1,9 @@
+{
+  "game": "feet",
+  "subtitle": "demo",
+  "theme": "sky",
+  "length": "short",
+  "difficulty": "normal",
+  "song": { "file": "demo", "include": true },
+  "voice": { "engine": "none" }
+}

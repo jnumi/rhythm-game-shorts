@@ -1,0 +1,9 @@
+{
+  "game": "eyes",
+  "subtitle": "demo",
+  "theme": "night",
+  "length": "short",
+  "difficulty": "normal",
+  "song": { "file": "demo", "include": true },
+  "voice": { "engine": "none" }
+}

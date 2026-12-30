@@ -1,0 +1,10 @@
+{
+  "game": "blank",
+  "title": ["IT WORKS", "SETUP TEST"],
+  "theme": "sky",
+  "length": "test",
+  "difficulty": "easy",
+  "intro": 0.9375,
+  "song": { "file": "demo", "include": true },
+  "voice": { "engine": "none" }
+}
